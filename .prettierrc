@@ -2,11 +2,12 @@
 	"singleQuote": true,
 	"trailingComma": "all",
 	"tabWidth": 2,
+	"printWidth": 80,
 	"useTabs": true,
 	"semi": true,
 	"quoteProps": "as-needed",
 	"bracketSpacing": true,
 	"objectWrap": "collapse",
 	"arrowParens": "always",
-	"parser": "babel"
+	"parser": "typescript"
 }
