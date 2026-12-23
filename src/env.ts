@@ -1,4 +1,4 @@
-export enum envNames {
+export enum Env {
 	DB_NAME = 'DB_NAME',
 	DB_USER = 'DB_USER',
 	DB_HOST = 'DB_HOST',

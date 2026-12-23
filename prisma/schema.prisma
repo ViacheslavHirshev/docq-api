@@ -12,3 +12,48 @@ generator client {
 datasource db {
   provider = "postgresql"
 }
+
+model Role {
+  id Int @id @default(autoincrement())
+  name String @unique
+  createdAt DateTime @default(now()) @map("created_at")
+  users User[]
+
+  @@map("roles")
+}
+
+enum Sex {
+  MALE
+  FEMALE
+}
+
+model User {
+  id String @id @db.Uuid @default(uuid())
+  firstName String @map("first_name")
+  lastName String @map("last_name")
+  dateOfBirth String @map("date_of_birth")
+  phone String
+  email String 
+  password String
+  country String
+  city String
+  state String?
+  postCode Int @map("post_code")
+  street String
+  apartments Int
+  role Role @relation(fields: [roleId], references: [id])
+  roleId Int @map("role_id") // fk to Role
+  sex Sex
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  @@map("users")
+}
+
+model Patient {
+  id String @id @db.Uuid @default(uuid())
+}
+
+model Doctor {  
+  id String @id @db.Uuid @default(uuid())
+}

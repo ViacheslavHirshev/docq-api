@@ -1,11 +1,11 @@
 -- CreateTable
-CREATE TABLE "role" (
+CREATE TABLE "roles" (
     "id" SERIAL NOT NULL,
     "name" TEXT NOT NULL,
     "created_at" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
 
-    CONSTRAINT "role_pkey" PRIMARY KEY ("id")
+    CONSTRAINT "roles_pkey" PRIMARY KEY ("id")
 );
 
 -- CreateIndex
-CREATE UNIQUE INDEX "role_name_key" ON "role"("name");
+CREATE UNIQUE INDEX "roles_name_key" ON "roles"("name");
