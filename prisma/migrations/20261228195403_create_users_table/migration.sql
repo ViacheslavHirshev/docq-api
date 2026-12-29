@@ -13,7 +13,7 @@ CREATE TABLE "users" (
     "country" TEXT NOT NULL,
     "city" TEXT NOT NULL,
     "state" TEXT,
-    "post_code" INTEGER NOT NULL,
+    "post_code" TEXT NOT NULL,
     "street" TEXT NOT NULL,
     "apartments" INTEGER NOT NULL,
     "role_id" INTEGER NOT NULL,
@@ -23,6 +23,12 @@ CREATE TABLE "users" (
 
     CONSTRAINT "users_pkey" PRIMARY KEY ("id")
 );
+
+-- CreateIndex
+CREATE UNIQUE INDEX "users_phone_key" ON "users"("phone");
+
+-- CreateIndex
+CREATE UNIQUE INDEX "users_email_key" ON "users"("email");
 
 -- AddForeignKey
 ALTER TABLE "users" ADD CONSTRAINT "users_role_id_fkey" FOREIGN KEY ("role_id") REFERENCES "roles"("id") ON DELETE RESTRICT ON UPDATE CASCADE;

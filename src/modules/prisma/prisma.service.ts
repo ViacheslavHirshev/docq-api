@@ -7,7 +7,7 @@ import {
 import { PrismaClient } from '../../generated/prisma/client';
 import { ConfigService } from '@nestjs/config';
 import { PrismaPg } from '@prisma/adapter-pg';
-import { Env } from '../../env';
+import { Env } from '../../enums/env';
 
 @Injectable()
 export class PrismaService
