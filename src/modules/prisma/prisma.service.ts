@@ -4,10 +4,10 @@ import {
 	OnModuleDestroy,
 	OnModuleInit,
 } from '@nestjs/common';
-import { PrismaClient } from '../generated/prisma/client';
+import { PrismaClient } from '../../generated/prisma/client';
 import { ConfigService } from '@nestjs/config';
 import { PrismaPg } from '@prisma/adapter-pg';
-import { envNames } from '../env';
+import { Env } from '../../enums/env';
 
 @Injectable()
 export class PrismaService
@@ -18,7 +18,7 @@ export class PrismaService
 
 	constructor(configService: ConfigService) {
 		const adapter = new PrismaPg({
-			connectionString: configService.getOrThrow<string>(envNames.DATABASE_URL),
+			connectionString: configService.getOrThrow<string>(Env.DATABASE_URL),
 		});
 		super({ adapter });
 	}
