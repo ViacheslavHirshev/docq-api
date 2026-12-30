@@ -1,5 +1,5 @@
 import { NestFactory } from '@nestjs/core';
-import { AppModule } from './modules/app/app.module';
+import { AppModule } from './app.module';
 import { ValidationPipe } from '@nestjs/common';
 import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
 import { NodeEnvironmentType } from './enums/env';
@@ -13,7 +13,7 @@ async function bootstrap() {
 
 	if (process.env.NODE_ENV === NodeEnvironmentType.Development) {
 		const config = new DocumentBuilder()
-			.setTitle('Docq-api')
+			.setTitle('ecom-api')
 			.setVersion('1.0')
 			.build();
 
@@ -22,6 +22,8 @@ async function bootstrap() {
 	}
 
 	const port = process.env.PORT;
-	await app.listen(port ?? 3000);
+	await app.listen(port ?? 3000, () => {
+		console.log(`The app is listening on port ${port ?? 3000}`);
+	});
 }
 void bootstrap();

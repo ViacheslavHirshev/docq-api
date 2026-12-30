@@ -1,10 +1,8 @@
 import { ApiProperty } from '@nestjs/swagger';
-import { User } from '../../../generated/prisma/client';
 import { Expose, Type } from 'class-transformer';
 import {
 	IsDate,
 	IsEmail,
-	IsEnum,
 	IsInt,
 	IsNotEmpty,
 	IsNumber,
@@ -15,6 +13,7 @@ import {
 	IsUUID,
 	Max,
 } from 'class-validator';
+import { User } from '../../generated/prisma/client';
 
 export class UserEntity implements User {
 	@ApiProperty({
@@ -50,10 +49,10 @@ export class UserEntity implements User {
 
 	@ApiProperty({
 		type: String,
-		description: 'Phone number',
+		description: 'Phone number (Ukraine only)',
 		example: '+380673456789',
 	})
-	@IsPhoneNumber()
+	@IsPhoneNumber('UA')
 	@Expose()
 	phone: string;
 

@@ -1,8 +1,8 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
-import { PrismaService } from '../prisma/prisma.service';
 import { CreateUserDto, UserDto } from './dto/user.dto';
-import { Exceptions } from '../../enums/exceptions';
 import { plainToInstance } from 'class-transformer';
+import { Exceptions } from '../enums/exceptions';
+import { PrismaService } from '../prisma/prisma.service';
 
 @Injectable()
 export class UserService {

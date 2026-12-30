@@ -4,10 +4,10 @@ import {
 	OnModuleDestroy,
 	OnModuleInit,
 } from '@nestjs/common';
-import { PrismaClient } from '../../generated/prisma/client';
 import { ConfigService } from '@nestjs/config';
 import { PrismaPg } from '@prisma/adapter-pg';
-import { Env } from '../../enums/env';
+import { PrismaClient } from '../generated/prisma/client';
+import { Env } from '../enums/env';
 
 @Injectable()
 export class PrismaService
