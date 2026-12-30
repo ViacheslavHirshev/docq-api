@@ -1,7 +1,8 @@
 import { NestFactory } from '@nestjs/core';
-import { AppModule } from './app.module';
+import { AppModule } from './modules/app/app.module';
 import { ValidationPipe } from '@nestjs/common';
 import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
+import { NodeEnvironmentType } from './enums/env';
 
 async function bootstrap() {
 	const app = await NestFactory.create(AppModule);
@@ -10,7 +11,7 @@ async function bootstrap() {
 	app.useGlobalPipes(new ValidationPipe({ whitelist: true, transform: true }));
 	app.setGlobalPrefix('api');
 
-	if (process.env.NODE_ENV === 'development') {
+	if (process.env.NODE_ENV === NodeEnvironmentType.Development) {
 		const config = new DocumentBuilder()
 			.setTitle('Docq-api')
 			.setVersion('1.0')

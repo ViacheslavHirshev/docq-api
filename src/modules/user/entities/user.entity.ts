@@ -1,6 +1,5 @@
 import { ApiProperty } from '@nestjs/swagger';
 import { User } from '../../../generated/prisma/client';
-import { Sex } from '../../../generated/prisma/enums';
 import { Expose, Type } from 'class-transformer';
 import {
 	IsDate,
@@ -132,11 +131,6 @@ export class UserEntity implements User {
 	@IsInt()
 	@Expose()
 	roleId: number;
-
-	@ApiProperty({ enum: Sex, enumName: 'Sex' })
-	@IsEnum(Sex)
-	@Expose()
-	sex: Sex;
 
 	@ApiProperty({
 		type: Date,
