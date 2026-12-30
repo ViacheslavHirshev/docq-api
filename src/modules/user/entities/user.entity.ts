@@ -1,7 +1,7 @@
 import { ApiProperty } from '@nestjs/swagger';
 import { User } from '../../../generated/prisma/client';
 import { Sex } from '../../../generated/prisma/enums';
-import { Exclude, Expose, Type } from 'class-transformer';
+import { Expose, Type } from 'class-transformer';
 import {
 	IsDate,
 	IsEmail,
