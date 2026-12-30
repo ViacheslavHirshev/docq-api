@@ -1,5 +1,5 @@
 {
-  "name": "advertiser-api",
+  "name": "ecom-api",
   "version": "0.0.1",
   "description": "",
   "author": "",
@@ -21,7 +21,7 @@
     "test:cov": "node --experimental-vm-modules ./node_modules/jest/bin/jest.js --coverage",
     "test:debug": "node --inspect-brk --experimental-vm-modules -r tsconfig-paths/register -r ts-node/register node_modules/.bin/jest --runInBand",
     "test:e2e": "node --experimental-vm-modules ./node_modules/jest/bin/jest.js --config ./test/jest-e2e.json",
-    "migration:create": "prisma migrate dev --create-only --name",
+    "migration:create:dev": "NODE_ENV='development' prisma migrate dev --create-only --name",
     "migration:run:dev": "prisma migrate dev && npx prisma generate",
     "migration:reset": "prisma migrate reset --config ./prisma.config.ts --force",
     "migration:run:deploy": "prisma migrate deploy && npx prisma generate",
