@@ -1,6 +1,6 @@
 import { ApiProperty } from '@nestjs/swagger';
-import { Role } from '../../../generated/prisma/client';
 import { Expose } from 'class-transformer';
+import { Role } from '../../generated/prisma/client';
 
 export class RoleEntity implements Role {
 	@ApiProperty()
