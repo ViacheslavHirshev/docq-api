@@ -14,24 +14,28 @@ import {
 } from 'class-validator';
 
 export class ShopEntity implements Shop {
-	@ApiProperty()
+	@ApiProperty({ type: String, description: 'Shop uuid' })
 	@IsUUID()
 	@Expose()
 	id: string;
 
-	@ApiProperty()
+	@ApiProperty({ type: String, description: 'Shop name' })
 	@MaxLength(40)
 	@IsNotEmpty()
 	@IsString()
 	@Expose()
 	name: string;
 
-	@ApiProperty()
+	@ApiProperty({ type: String, description: 'User owner uuid' })
 	@IsUUID()
 	@Expose()
 	ownerId: string;
 
-	@ApiProperty()
+	@ApiProperty({
+		type: String,
+		description: 'Shop description',
+		required: false,
+	})
 	@MaxLength(400)
 	@IsNotEmpty()
 	@IsString()
@@ -39,19 +43,23 @@ export class ShopEntity implements Shop {
 	@Expose()
 	description: string | null;
 
-	@ApiProperty()
+	@ApiProperty({
+		enum: ShopStatus,
+		enumName: 'ShopStatus',
+		example: [ShopStatus.PENDING],
+	})
 	@IsEnum(ShopStatus)
 	@Expose()
 	status: ShopStatus;
 
-	@ApiProperty()
+	@ApiProperty({ type: String, description: 'City name' })
 	@MaxLength(20)
 	@IsNotEmpty()
 	@IsString()
 	@Expose()
 	city: string;
 
-	@ApiProperty()
+	@ApiProperty({ type: String, description: 'Street name' })
 	@MaxLength(20)
 	@IsNotEmpty()
 	@IsString()
@@ -64,7 +72,7 @@ export class ShopEntity implements Shop {
 	@Expose()
 	building: number;
 
-	@ApiProperty({ type: String, description: 'postal code (Ukraine only)' })
+	@ApiProperty({ type: String, description: 'Postal code (Ukraine only)' })
 	@IsPostalCode('UA')
 	@Expose()
 	postCode: string;
