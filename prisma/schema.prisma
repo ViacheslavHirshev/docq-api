@@ -14,10 +14,10 @@ datasource db {
 }
 
 model Role {
-  id        Int @id @default(autoincrement())
-  name      String @unique
-  createdAt DateTime @default(now()) @map("created_at")
-  users     User[]
+  id              Int @id @default(autoincrement())
+  name            String @unique
+  createdAt       DateTime @default(now()) @map("created_at")
+  users           User[]
 
   @@map("roles")
 }
@@ -28,40 +28,41 @@ enum ShopStatus {
   BLOCKED
 }
 model User {
-  id          String @id @db.Uuid @default(uuid())
-  firstName   String @map("first_name")
-  lastName    String @map("last_name")
-  dateOfBirth DateTime @db.Date @map("date_of_birth")
-  phone       String @unique
-  email       String @unique
-  password    String
-  country     String
-  city        String
-  state       String?
-  postCode    String @map("post_code")
-  street      String
-  apartments  Int
-  role        Role @relation(fields: [roleId], references: [id])
-  roleId      Int @map("role_id") // fk to Role
-  shops       Shop[]
-  createdAt   DateTime @db.Timestamptz() @default(now()) @map("created_at")
-  updatedAt   DateTime @db.Timestamptz() @updatedAt @map("updated_at")
+  id              String @id @db.Uuid @default(uuid())
+  firstName       String @map("first_name")
+  lastName        String @map("last_name")
+  dateOfBirth     DateTime @db.Date @map("date_of_birth")
+  phone           String @unique
+  email           String @unique
+  emailVerified   Boolean @default(false) @map("email_verified")
+  password        String
+  country         String
+  city            String
+  state           String?
+  postCode        String @map("post_code")
+  street          String
+  apartments      Int
+  role            Role @relation(fields: [roleId], references: [id])
+  roleId          Int @map("role_id") // fk to Role
+  shops           Shop[]
+  createdAt       DateTime @db.Timestamptz() @default(now()) @map("created_at")
+  updatedAt       DateTime @db.Timestamptz() @updatedAt @map("updated_at")
 
   @@map("users")
 }
 
 model Shop {
-  id          String     @id @default(uuid()) @db.Uuid
-  ownerId     String     @unique @map("owner_id") @db.Uuid
-  owner       User       @relation(fields: [ownerId], references: [id])
-  name        String     @unique
-  description String?
-  status      ShopStatus @default(PENDING)
-  city        String
-  street      String
-  building    Int
-  postCode    String  @map("post_code")
-  createdAt   DateTime @db.Timestamptz(3) @default(now()) @map("created_at") 
+  id              String     @id @default(uuid()) @db.Uuid
+  ownerId         String     @unique @map("owner_id") @db.Uuid
+  owner           User       @relation(fields: [ownerId], references: [id])
+  name            String     @unique
+  description     String?
+  status          ShopStatus @default(PENDING)
+  city            String
+  street          String
+  building        Int
+  postCode        String  @map("post_code")
+  createdAt       DateTime @db.Timestamptz(3) @default(now()) @map("created_at") 
 
   @@map("shops")
 }

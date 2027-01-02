@@ -1,6 +1,7 @@
 import { ApiProperty } from '@nestjs/swagger';
 import { Expose, Type } from 'class-transformer';
 import {
+	IsBoolean,
 	IsDate,
 	IsEmail,
 	IsInt,
@@ -64,6 +65,11 @@ export class UserEntity implements User {
 	@IsEmail()
 	@Expose()
 	email: string;
+
+	@ApiProperty({ type: Boolean, description: 'Email verification check' })
+	@IsBoolean()
+	@Expose()
+	emailVerified: boolean;
 
 	@ApiProperty({ type: String, description: 'Password' })
 	@IsStrongPassword({

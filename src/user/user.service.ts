@@ -1,8 +1,13 @@
-import { Injectable, NotFoundException } from '@nestjs/common';
+import {
+	ConflictException,
+	Injectable,
+	NotFoundException,
+} from '@nestjs/common';
 import { CreateUserDto, UserDto } from './dto/user.dto';
 import { plainToInstance } from 'class-transformer';
 import { Exceptions } from '../enums/exceptions';
 import { PrismaService } from '../prisma/prisma.service';
+import { toHttpError } from '../common/prisma-errors';
 
 @Injectable()
 export class UserService {
@@ -22,7 +27,12 @@ export class UserService {
 	}
 
 	async createUser(dto: CreateUserDto): Promise<UserDto> {
-		const user = await this.prismaService.user.create({ data: dto });
-		return plainToInstance(UserDto, user, { excludeExtraneousValues: true });
+		try {
+			const user = await this.prismaService.user.create({ data: dto });
+			return plainToInstance(UserDto, user, { excludeExtraneousValues: true });
+		} catch (error) {
+			toHttpError(error);
+			throw new ConflictException();
+		}
 	}
 }
