@@ -2,10 +2,12 @@ import { NestFactory } from '@nestjs/core';
 import { AppModule } from './app.module';
 import { ValidationPipe } from '@nestjs/common';
 import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
-import { NodeEnvironmentType } from './enums/env';
+import { Env, NodeEnvironmentType } from './common/enums/env';
+import { ConfigService } from '@nestjs/config';
 
 async function bootstrap() {
 	const app = await NestFactory.create(AppModule);
+	const configService = app.get(ConfigService);
 
 	app.enableShutdownHooks();
 	app.useGlobalPipes(new ValidationPipe({ whitelist: true, transform: true }));
@@ -21,7 +23,7 @@ async function bootstrap() {
 		SwaggerModule.setup('api', app, documentFactory);
 	}
 
-	const port = process.env.PORT;
+	const port = configService.getOrThrow<number>(Env.SERVER_PORT);
 	await app.listen(port ?? 3000, () => {
 		console.log(`The app is listening on port ${port ?? 3000}`);
 	});

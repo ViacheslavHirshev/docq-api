@@ -14,7 +14,7 @@ import {
 	IsUUID,
 	Max,
 } from 'class-validator';
-import { User } from '../../generated/prisma/client';
+import { User } from '../../../generated/prisma/client';
 
 export class UserEntity implements User {
 	@ApiProperty({

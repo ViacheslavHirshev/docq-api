@@ -1,13 +1,13 @@
 import {
 	Injectable,
-	Logger,
-	OnModuleDestroy,
 	OnModuleInit,
+	OnModuleDestroy,
+	Logger,
 } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { PrismaPg } from '@prisma/adapter-pg';
-import { PrismaClient } from '../generated/prisma/client';
-import { Env } from '../enums/env';
+import { Env } from '../../common/enums/env';
+import { PrismaClient } from '../../generated/prisma/client';
 
 @Injectable()
 export class PrismaService

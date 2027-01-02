@@ -17,7 +17,7 @@ import {
 	ApiOperation,
 	ApiTags,
 } from '@nestjs/swagger';
-import { API_ROUTES } from '../enums/api-routes';
+import { API_ROUTES } from '../../common/enums/api-routes';
 
 @ApiTags(API_ROUTES.SHOP)
 @Controller(API_ROUTES.SHOP)

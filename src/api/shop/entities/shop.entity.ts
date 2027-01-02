@@ -1,5 +1,5 @@
 import { ApiProperty } from '@nestjs/swagger';
-import { Shop, ShopStatus } from '../../generated/prisma/client';
+import { Shop, ShopStatus } from '../../../generated/prisma/client';
 import { Expose } from 'class-transformer';
 import {
 	IsEnum,

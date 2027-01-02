@@ -1,13 +1,13 @@
 import {
-	ConflictException,
 	Injectable,
 	NotFoundException,
+	ConflictException,
 } from '@nestjs/common';
-import { CreateUserDto, UserDto } from './dto/user.dto';
 import { plainToInstance } from 'class-transformer';
-import { Exceptions } from '../enums/exceptions';
-import { PrismaService } from '../prisma/prisma.service';
-import { toHttpError } from '../common/prisma-errors';
+import { Exceptions } from '../../common/enums/exceptions';
+import { toHttpError } from '../../common/prisma-errors';
+import { PrismaService } from '../../infra/prisma/prisma.service';
+import { UserDto, CreateUserDto } from './dto/user.dto';
 
 @Injectable()
 export class UserService {

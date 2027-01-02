@@ -4,10 +4,10 @@ import {
 	NotFoundException,
 } from '@nestjs/common';
 import { CreateShopDto, ShopDto, UpdateShopDto } from './dto/shop.dto';
-import { PrismaService } from '../prisma/prisma.service';
+import { PrismaService } from '../../infra/prisma/prisma.service';
 import { plainToInstance } from 'class-transformer';
-import { Exceptions } from '../enums/exceptions';
-import { toHttpError } from '../common/prisma-errors';
+import { Exceptions } from '../../common/enums/exceptions';
+import { toHttpError } from '../../common/prisma-errors';
 
 @Injectable()
 export class ShopService {
